@@ -444,9 +444,213 @@ body {
     box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
 }
 
+.card-static {
+    transition: border-color 0.3s ease !important;
+}
+
+.card-static:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: var(--border) !important;
+}
+
+/* Cart Table Styles */
+.cart-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed;
+    min-width: 650px;
+}
+
+.cart-table th,
+.cart-table td {
+    vertical-align: middle !important;
+    padding: 1.25rem 1rem !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.cart-table thead {
+    background: rgba(30, 41, 59, 0.25);
+}
+
+.cart-table thead th {
+    border-bottom: 2px solid var(--border) !important;
+}
+
+/* Explicit column widths for perfect alignment */
+.cart-table th:nth-child(1),
+.cart-table td:nth-child(1) {
+    width: 50%;
+    padding-left: 2rem !important;
+    text-align: left;
+}
+
+.cart-table th:nth-child(2),
+.cart-table td:nth-child(2) {
+    width: 20%;
+    text-align: center;
+}
+
+.cart-table th:nth-child(3),
+.cart-table td:nth-child(3) {
+    width: 18%;
+    text-align: right;
+}
+
+.cart-table th:nth-child(4),
+.cart-table td:nth-child(4) {
+    width: 12%;
+    text-align: right;
+    padding-right: 2rem !important;
+}
+
+@media (max-width: 768px) {
+    .cart-table thead {
+        display: none !important;
+    }
+    
+    .cart-table, 
+    .cart-table tbody, 
+    .cart-table tr, 
+    .cart-table td {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    
+    .cart-table tr {
+        padding: 1.5rem !important;
+        border-bottom: 1px solid var(--border) !important;
+        position: relative;
+    }
+    
+    .cart-table td {
+        padding: 0 !important;
+        border: none !important;
+        text-align: left !important;
+        width: auto !important;
+    }
+    
+    /* Product Info (col 1) */
+    .cart-table td:nth-child(1) {
+        display: block !important;
+        width: 100% !important;
+        margin-bottom: 1.25rem !important;
+        padding-right: 2.5rem !important;
+        padding-left: 0 !important;
+    }
+    
+    /* Quantity (col 2) */
+    .cart-table td:nth-child(2) {
+        display: inline-flex !important;
+        vertical-align: middle;
+        margin-right: 1.5rem;
+    }
+    
+    /* Price (col 3) */
+    .cart-table td:nth-child(3) {
+        display: inline-flex !important;
+        vertical-align: middle;
+        float: right;
+        margin-top: 4px;
+    }
+    
+    /* Delete button (col 4) absolute positioned in top-right */
+    .cart-table td:nth-child(4) {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.5rem !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* Cart Actions (Promo & Continue Shopping) */
+.cart-actions-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.promo-code-box {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media (max-width: 576px) {
+    .cart-actions-container {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 1.5rem;
+        width: 100%;
+    }
+    
+    .promo-code-box {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .cart-actions-container a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Quantity Selector & Action Buttons */
+.qty-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    width: 32px;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    padding: 0;
+}
+
+.qty-btn:hover {
+    color: var(--accent);
+    background-color: rgba(56, 189, 248, 0.08);
+}
+
+.cart-remove-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.1rem;
+    padding: 0;
+}
+
+.cart-remove-btn:hover {
+    color: #ef4444;
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
 /* Section Spacing */
 .section-padding {
     padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 50px 0;
+    }
 }
 
 .me-1 { margin-right: 0.25rem !important; }
@@ -592,8 +796,18 @@ footer {
     display: none;
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
+    color: var(--text-primary);
     cursor: pointer;
+    transition: var(--transition);
+    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-toggle:hover {
+    color: var(--accent);
 }
 
 @media (max-width: 1024px) {
@@ -618,7 +832,7 @@ footer {
     }
 
     .menu-toggle {
-        display: block !important;
+        display: inline-flex !important;
     }
 
     /* Force hide desktop actions and show mobile actions at 1024px */
@@ -1112,4 +1326,29 @@ footer {
 
 .accent-glow {
     text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+/* Cart Badge Styling */
+.nav-icon-btn {
+    position: relative !important;
+}
+
+.cart-badge {
+    position: absolute !important;
+    top: -6px !important;
+    right: -6px !important;
+    background-color: #ef4444 !important; /* red badge */
+    color: #ffffff !important;
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    width: 17px !important;
+    height: 17px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid var(--surface) !important; /* separation border */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+    z-index: 10 !important;
+    line-height: 1 !important;
 }

@@ -63,12 +63,13 @@
 
     <section class="section-padding stagger-container">
         <div class="container">
-            <div class="row g-5">
+            <div class="row g-4 g-md-5">
                 <!-- Cart Items -->
                 <div class="col-lg-8">
-                    <div class="card p-0 overflow-hidden reveal-left">
+                    <!-- Desktop View (Table) -->
+                    <div class="card card-static p-0 overflow-hidden reveal-left d-none d-md-block">
                         <div class="table-responsive">
-                            <table class="table table-borderless mb-0" style="color: inherit;">
+                            <table class="table table-borderless cart-table mb-0" style="color: inherit;">
                                 <thead style="background: var(--background); border-bottom: 1px solid var(--border);">
                                     <tr>
                                         <th class="ps-4 py-3 text-uppercase small letter-spacing-1">Product</th>
@@ -84,8 +85,13 @@
                         </div>
                     </div>
 
-                    <div class="mt-5 d-flex flex-wrap gap-3 justify-content-between align-items-center reveal-up">
-                        <div class="d-flex gap-2">
+                    <!-- Mobile View (Cards) -->
+                    <div id="mobile-cart-items" class="d-block d-md-none reveal-left">
+                        <!-- Items will be rendered here dynamically -->
+                    </div>
+ 
+                    <div class="mt-5 cart-actions-container reveal-up">
+                        <div class="promo-code-box">
                             <input type="text" placeholder="PROMO CODE" class="form-control"
                                 style="width: 180px; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">
                             <button class="btn btn-outline">APPLY</button>
@@ -99,14 +105,14 @@
 
                 <!-- Order Summary -->
                 <div class="col-lg-4">
-                    <div class="card reveal-right p-0 overflow-hidden"
+                    <div class="card card-static reveal-right p-0 overflow-hidden"
                         style="position: sticky; top: 120px; border: 1px solid var(--border);">
-                        <div class="p-4" style="background: var(--background); border-bottom: 1px solid var(--border);">
+                        <div class="p-3 p-md-4" style="background: var(--background); border-bottom: 1px solid var(--border);">
                             <h4 class="mb-0 precision-line" style="font-size: 1.1rem; letter-spacing: 1px;">ORDER
                                 SUMMARY</h4>
                         </div>
 
-                        <div class="p-4">
+                        <div class="p-3 p-md-4">
                             <div class="summary-row d-flex justify-content-between mb-3">
                                 <span class="text-secondary small text-uppercase fw-bold"
                                     style="letter-spacing: 0.5px;">Subtotal</span>
@@ -125,7 +131,7 @@
                             </div>
                         </div>
 
-                        <div class="p-4 mt-2"
+                        <div class="p-3 p-md-4 mt-2"
                             style="background: rgba(56, 189, 248, 0.03); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="mb-0 text-uppercase fw-bold" style="letter-spacing: 1px;">Total</h5>
@@ -137,7 +143,7 @@
                             </div>
                         </div>
 
-                        <div class="p-4">
+                        <div class="p-3 p-md-4">
                             <a href="checkout.html" class="btn btn-primary w-100 py-3 mb-3"
                                 style="font-weight: 700; letter-spacing: 1px;">PROCEED TO CHECKOUT</a>
                             <div class="text-center">
@@ -215,46 +221,78 @@
     <script src="assets/js/main.js"></script>
     <script>
         const cartItems = document.getElementById('cart-items');
+        const mobileCartItems = document.getElementById('mobile-cart-items');
         let cart = JSON.parse(localStorage.getItem('hockey_cart')) || {};
 
         function renderCart() {
             cartItems.innerHTML = '';
+            if (mobileCartItems) mobileCartItems.innerHTML = '';
             let subtotal = 0;
-
+ 
             if (Object.keys(cart).length === 0) {
                 cartItems.innerHTML = '<tr><td colspan="4" class="text-center py-5">Your cart is empty. <br><a href="shop.html" class="btn btn-primary btn-sm mt-3">Go Shop</a></td></tr>';
+                if (mobileCartItems) {
+                    mobileCartItems.innerHTML = '<div class="text-center py-5">Your cart is empty. <br><a href="shop.html" class="btn btn-primary btn-sm mt-3">Go Shop</a></div>';
+                }
             } else {
                 for (const id in cart) {
                     const item = cart[id];
                     subtotal += item.price * item.qty;
-
+ 
                     const row = `
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td class="ps-4 py-4">
                                 <div class="d-flex align-items-center gap-4">
-                                    <div class="img-container" style="width: 80px; height: 80px; background: var(--background); border: 1px solid var(--border); overflow: hidden;">
+                                    <div class="img-container" style="width: 80px; height: 80px; background: var(--background); border: 1px solid var(--border); overflow: hidden; border-radius: 2px;">
                                         <img src="${item.img}" alt="${item.id}" style="width: 100%; height: 100%; object-fit: cover;">
                                     </div>
                                     <div>
-                                        <h5 class="mb-1" style="font-size: 1rem;">${item.name}</h5>
+                                        <h5 class="mb-1" style="font-size: 1rem; font-family: var(--font-body); text-transform: none; letter-spacing: 0;">${item.name}</h5>
                                         <p class="small text-secondary mb-0">Professional Series</p>
                                     </div>
                                 </div>
                             </td>
                             <td class="py-4 text-center align-middle">
-                                <div class="d-inline-flex align-items-center bg-background border-border" style="background: var(--background); border: 1px solid var(--border); border-radius: 2px;">
-                                    <button class="btn btn-sm text-secondary px-2 minus-btn" data-id="${item.id}"><i class="bi bi-dash"></i></button>
-                                    <span class="px-2 fw-bold" style="min-width: 20px;">${item.qty}</span>
-                                    <button class="btn btn-sm text-secondary px-2 plus-btn" data-id="${item.id}"><i class="bi bi-plus"></i></button>
+                                <div class="align-items-center bg-background border-border" style="display: inline-flex !important; align-items: center; background: var(--background); border: 1px solid var(--border); border-radius: 2px; height: 36px; overflow: hidden;">
+                                    <button class="qty-btn minus-btn" data-id="${item.id}"><i class="bi bi-dash"></i></button>
+                                    <span class="px-2 fw-bold" style="min-width: 28px; text-align: center; font-size: 0.9rem; color: var(--text-primary) !important;">${item.qty}</span>
+                                    <button class="qty-btn plus-btn" data-id="${item.id}"><i class="bi bi-plus"></i></button>
                                 </div>
                             </td>
-                            <td class="py-4 text-end align-middle fw-bold" style="color: var(--accent);">$${(item.price * item.qty).toFixed(2)}</td>
+                            <td class="py-4 text-end align-middle fw-bold" style="color: var(--accent); font-family: var(--font-heading); font-size: 1.1rem;">$${(item.price * item.qty).toFixed(2)}</td>
                             <td class="pe-4 py-4 text-end align-middle">
-                                <button class="btn text-secondary hover-accent remove-btn" data-id="${item.id}"><i class="bi bi-trash3"></i></button>
+                                <button class="cart-remove-btn remove-btn" data-id="${item.id}"><i class="bi bi-trash3"></i></button>
                             </td>
                         </tr>
                     `;
                     cartItems.insertAdjacentHTML('beforeend', row);
+
+                    // Render mobile card
+                    if (mobileCartItems) {
+                        const mobileCard = `
+                            <div class="mobile-cart-card d-flex align-items-center gap-3 p-3 mb-3" style="background: var(--surface); border: 1px solid var(--border); border-radius: 4px; position: relative;">
+                                <div style="width: 70px; height: 70px; background: var(--background); border: 1px solid var(--border); overflow: hidden; border-radius: 2px; flex-shrink: 0;">
+                                    <img src="${item.img}" alt="${item.id}" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <div class="flex-grow-1" style="padding-right: 24px;">
+                                    <h5 class="mb-1" style="font-size: 0.95rem; font-family: var(--font-body); text-transform: none; letter-spacing: 0; line-height: 1.3;">${item.name}</h5>
+                                    <p class="small text-secondary mb-2" style="font-size: 0.8rem;">Professional Series</p>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="align-items-center bg-background border-border" style="display: inline-flex !important; align-items: center; background: var(--background); border: 1px solid var(--border); border-radius: 2px; height: 32px; overflow: hidden;">
+                                            <button class="qty-btn minus-btn" data-id="${item.id}" style="width: 28px; font-size: 0.8rem;"><i class="bi bi-dash"></i></button>
+                                            <span class="fw-bold" style="min-width: 24px; text-align: center; font-size: 0.8rem; color: var(--text-primary) !important; line-height: 32px;">${item.qty}</span>
+                                            <button class="qty-btn plus-btn" data-id="${item.id}" style="width: 28px; font-size: 0.8rem;"><i class="bi bi-plus"></i></button>
+                                        </div>
+                                        <span class="fw-bold text-accent" style="font-family: var(--font-heading); font-size: 1.05rem;">$${(item.price * item.qty).toFixed(2)}</span>
+                                    </div>
+                                </div>
+                                <button class="cart-remove-btn remove-btn" data-id="${item.id}" style="position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; font-size: 0.95rem;">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        `;
+                        mobileCartItems.insertAdjacentHTML('beforeend', mobileCard);
+                    }
                 }
             }
 

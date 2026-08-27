@@ -1,4 +1,52 @@
+// Cart Badge Logic
+function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('hockey_cart')) || {};
+    let count = 0;
+    for (const id in cart) {
+        count += cart[id].qty;
+    }
+    
+    document.querySelectorAll('a[href="cart.html"].nav-icon-btn').forEach(btn => {
+        let badge = btn.querySelector('.cart-badge');
+        if (count > 0) {
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'cart-badge';
+                btn.appendChild(badge);
+            }
+            badge.textContent = count;
+        } else if (badge) {
+            badge.remove();
+        }
+    });
+}
+
+// Intercept localStorage.setItem to auto-update the badge
+const originalSetItem = localStorage.setItem;
+localStorage.setItem = function(key, value) {
+    originalSetItem.apply(this, arguments);
+    if (key === 'hockey_cart') {
+        updateCartBadge();
+    }
+};
+
+const originalRemoveItem = localStorage.removeItem;
+localStorage.removeItem = function(key) {
+    originalRemoveItem.apply(this, arguments);
+    if (key === 'hockey_cart') {
+        updateCartBadge();
+    }
+};
+
+window.addEventListener('storage', (e) => {
+    if (e.key === 'hockey_cart') {
+        updateCartBadge();
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge();
+
     // Mobile Menu Toggle
     const menuToggle = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
@@ -40,11 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
     qtyBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const input = btn.parentElement.querySelector('input');
-            let val = parseInt(input.value);
-            if (btn.classList.contains('plus')) {
-                input.value = val + 1;
-            } else if (val > 1) {
-                input.value = val - 1;
+            if (input) {
+                let val = parseInt(input.value);
+                if (btn.classList.contains('plus')) {
+                    input.value = val + 1;
+                } else if (val > 1) {
+                    input.value = val - 1;
+                }
             }
         });
     });
